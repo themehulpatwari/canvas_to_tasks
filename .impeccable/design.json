@@ -1,0 +1,633 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-31T00:15:18.905313+00:00",
+  "title": "Design System: Canvas to Tasks",
+  "extensions": {
+    "colorMeta": {
+      "page": {
+        "role": "neutral",
+        "displayName": "Warm Paper",
+        "canonical": "#f7f4ef",
+        "tonalRamp": [
+          "#2d281f",
+          "#55452a",
+          "#7e663f",
+          "#aa8a55",
+          "#bea67e",
+          "#d3c2a7",
+          "#e7decf",
+          "#f5f3f0"
+        ]
+      },
+      "surface": {
+        "role": "neutral",
+        "displayName": "White",
+        "canonical": "#ffffff",
+        "tonalRamp": [
+          "#262626",
+          "#404040",
+          "#5e5e5e",
+          "#808080",
+          "#9e9e9e",
+          "#bdbdbd",
+          "#dbdbdb",
+          "#f2f2f2"
+        ]
+      },
+      "field": {
+        "role": "neutral",
+        "displayName": "Field",
+        "canonical": "#fbf9f6",
+        "tonalRamp": [
+          "#2e281e",
+          "#584527",
+          "#83663a",
+          "#b1894e",
+          "#c3a679",
+          "#d6c2a3",
+          "#e9dece",
+          "#f5f3f0"
+        ]
+      },
+      "ink": {
+        "role": "primary",
+        "displayName": "Ink",
+        "canonical": "#1d1b18",
+        "tonalRamp": [
+          "#282724",
+          "#46413a",
+          "#676055",
+          "#8c8273",
+          "#a7a095",
+          "#c3beb6",
+          "#dfdcd8",
+          "#f3f2f2"
+        ]
+      },
+      "ink-2": {
+        "role": "neutral",
+        "displayName": "Ink 2",
+        "canonical": "#5a5249",
+        "tonalRamp": [
+          "#282624",
+          "#464039",
+          "#685f55",
+          "#8d8072",
+          "#a89f94",
+          "#c4bdb6",
+          "#dfdcd8",
+          "#f3f2f2"
+        ]
+      },
+      "ink-3": {
+        "role": "neutral",
+        "displayName": "Ink 3",
+        "canonical": "#685f55",
+        "tonalRamp": [
+          "#282624",
+          "#464039",
+          "#685f55",
+          "#8c8073",
+          "#a89f94",
+          "#c3bdb6",
+          "#dfdbd8",
+          "#f3f2f2"
+        ]
+      },
+      "ink-4": {
+        "role": "neutral",
+        "displayName": "Ink 4",
+        "canonical": "#746a5e",
+        "tonalRamp": [
+          "#282624",
+          "#464039",
+          "#685f54",
+          "#8d8172",
+          "#a89f94",
+          "#c4bdb6",
+          "#dfdcd8",
+          "#f3f2f2"
+        ]
+      },
+      "brand-ink": {
+        "role": "neutral",
+        "displayName": "Brand Ink",
+        "canonical": "#3a352f",
+        "tonalRamp": [
+          "#282624",
+          "#464039",
+          "#685f54",
+          "#8d8172",
+          "#a89f94",
+          "#c4bdb6",
+          "#dfdcd8",
+          "#f3f2f2"
+        ]
+      },
+      "sand-light": {
+        "role": "primary",
+        "displayName": "Sand Light",
+        "canonical": "#f3e6d3",
+        "tonalRamp": [
+          "#32291a",
+          "#64471b",
+          "#946828",
+          "#c88d37",
+          "#d5a867",
+          "#e3c497",
+          "#f0dfc7",
+          "#f6f3ee"
+        ]
+      },
+      "sand-mid": {
+        "role": "primary",
+        "displayName": "Sand Mid",
+        "canonical": "#ecd7bd",
+        "tonalRamp": [
+          "#32271b",
+          "#63431c",
+          "#93642a",
+          "#c68739",
+          "#d4a469",
+          "#e1c198",
+          "#efddc8",
+          "#f6f3ee"
+        ]
+      },
+      "sand-deep": {
+        "role": "primary",
+        "displayName": "Sand Deep",
+        "canonical": "#e6cba9",
+        "tonalRamp": [
+          "#32281b",
+          "#63441d",
+          "#92642b",
+          "#c68839",
+          "#d3a469",
+          "#e1c198",
+          "#efdec8",
+          "#f6f3ee"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#ece5da",
+        "tonalRamp": [
+          "#2d281f",
+          "#54442b",
+          "#7d6540",
+          "#a88957",
+          "#bda57f",
+          "#d2c1a7",
+          "#e7ded0",
+          "#f5f3f0"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Line Strong",
+        "canonical": "#d9cfc1",
+        "tonalRamp": [
+          "#2b2721",
+          "#4f4230",
+          "#756248",
+          "#9e8561",
+          "#b5a287",
+          "#cdbfad",
+          "#e4ddd3",
+          "#f4f3f1"
+        ]
+      },
+      "rust": {
+        "role": "secondary",
+        "displayName": "Burnt Orange",
+        "canonical": "#c2410c",
+        "tonalRamp": [
+          "#391e14",
+          "#782807",
+          "#b23c0b",
+          "#f0500f",
+          "#f47a48",
+          "#f7a482",
+          "#fbcebc",
+          "#f8f0ec"
+        ]
+      },
+      "moved-from": {
+        "role": "neutral",
+        "displayName": "Moved From",
+        "canonical": "#b9ab98",
+        "tonalRamp": [
+          "#2a2722",
+          "#4c4234",
+          "#70614c",
+          "#988367",
+          "#b1a18c",
+          "#c9bfb0",
+          "#e2dcd4",
+          "#f4f2f1"
+        ]
+      },
+      "amber": {
+        "role": "secondary",
+        "displayName": "Amber",
+        "canonical": "#f59e0b",
+        "tonalRamp": [
+          "#3a2b13",
+          "#7a4f05",
+          "#b57507",
+          "#f59e0a",
+          "#f7b545",
+          "#facc80",
+          "#fce4ba",
+          "#f9f4ec"
+        ]
+      },
+      "amber-hover": {
+        "role": "secondary",
+        "displayName": "Amber Hover",
+        "canonical": "#f8ac2c",
+        "tonalRamp": [
+          "#3a2b13",
+          "#7b4f04",
+          "#b77506",
+          "#f79e08",
+          "#f9b543",
+          "#fbcd7f",
+          "#fde4ba",
+          "#f9f4ec"
+        ]
+      },
+      "ok": {
+        "role": "secondary",
+        "displayName": "Moss",
+        "canonical": "#2f6b37",
+        "tonalRamp": [
+          "#1e2e20",
+          "#27592e",
+          "#3a8343",
+          "#4eb15b",
+          "#78c482",
+          "#a3d7aa",
+          "#cde9d1",
+          "#f0f5f0"
+        ]
+      },
+      "ok-tint": {
+        "role": "secondary",
+        "displayName": "Moss Tint",
+        "canonical": "#e7f0e2",
+        "tonalRamp": [
+          "#242d20",
+          "#3a542b",
+          "#567c40",
+          "#74a857",
+          "#95bd7f",
+          "#b7d2a8",
+          "#d8e7d0",
+          "#f2f4f0"
+        ]
+      },
+      "idle-tint": {
+        "role": "neutral",
+        "displayName": "Idle Tint",
+        "canonical": "#f1ebe2",
+        "tonalRamp": [
+          "#2e281f",
+          "#56442a",
+          "#7f653d",
+          "#ac8853",
+          "#c0a57c",
+          "#d4c1a6",
+          "#e8decf",
+          "#f5f3f0"
+        ]
+      },
+      "info": {
+        "role": "neutral",
+        "displayName": "Info",
+        "canonical": "#3b4f2c",
+        "tonalRamp": [
+          "#252c20",
+          "#3d522e",
+          "#5b7944",
+          "#7aa45b",
+          "#9aba83",
+          "#bad0aa",
+          "#dae5d1",
+          "#f2f4f0"
+        ]
+      },
+      "info-tint": {
+        "role": "neutral",
+        "displayName": "Info Tint",
+        "canonical": "#edf1e4",
+        "tonalRamp": [
+          "#292d20",
+          "#48542c",
+          "#6a7c40",
+          "#8fa857",
+          "#aabd7f",
+          "#c5d2a8",
+          "#e0e7d0",
+          "#f3f4f0"
+        ]
+      },
+      "warn": {
+        "role": "neutral",
+        "displayName": "Warning",
+        "canonical": "#7a4a00",
+        "tonalRamp": [
+          "#3b2b11",
+          "#804d00",
+          "#bd7200",
+          "#ff9b00",
+          "#ffb33d",
+          "#ffcb7a",
+          "#ffe3b8",
+          "#f9f4eb"
+        ]
+      },
+      "warn-tint": {
+        "role": "neutral",
+        "displayName": "Warning Tint",
+        "canonical": "#fbefd9",
+        "tonalRamp": [
+          "#372b15",
+          "#734f0c",
+          "#ab7512",
+          "#e79e18",
+          "#edb550",
+          "#f2cc87",
+          "#f8e4be",
+          "#f8f4ed"
+        ]
+      },
+      "danger": {
+        "role": "neutral",
+        "displayName": "Danger",
+        "canonical": "#a8231a",
+        "tonalRamp": [
+          "#361917",
+          "#6e1711",
+          "#a32219",
+          "#dd2e22",
+          "#e56057",
+          "#ed928c",
+          "#f5c4c1",
+          "#f7eeed"
+        ]
+      },
+      "danger-tint": {
+        "role": "neutral",
+        "displayName": "Danger Tint",
+        "canonical": "#fbe8e5",
+        "tonalRamp": [
+          "#361b17",
+          "#6e1e11",
+          "#a42c19",
+          "#dd3b22",
+          "#e56a57",
+          "#ed998c",
+          "#f5c8c1",
+          "#f7efed"
+        ]
+      },
+      "selection": {
+        "role": "neutral",
+        "displayName": "Selection",
+        "canonical": "#f1d3ac",
+        "tonalRamp": [
+          "#352817",
+          "#6d4612",
+          "#a1671b",
+          "#da8b25",
+          "#e3a759",
+          "#ecc38e",
+          "#f5dfc2",
+          "#f7f3ed"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Home headline only, narrow width."
+      },
+      "sheet-title": {
+        "displayName": "Sheet Title",
+        "purpose": "Heading on inner-page and legal cards, narrow width."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Home section headings and the closing panel."
+      },
+      "quote": {
+        "displayName": "Quote",
+        "purpose": "The founder note."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "Card headings."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "The sentence under a heading."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Card text and documents."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Form labels, hints, tags and footer."
+      }
+    },
+    "shadows": [
+      {
+        "name": "sheet-lift",
+        "value": "0 1px 2px rgba(60,40,20,.06), 0 30px 60px -34px rgba(60,40,20,.4)",
+        "purpose": "Inner-page card on the sand."
+      },
+      {
+        "name": "calendar-lift",
+        "value": "0 1px 2px rgba(0,0,0,.06), 0 24px 50px -26px rgba(20,20,40,.35)",
+        "purpose": "Recreated Google Calendar."
+      },
+      {
+        "name": "phone-lift",
+        "value": "0 1px 2px rgba(40,25,10,.3), 0 50px 80px -30px rgba(60,35,10,.55)",
+        "purpose": "Phone frame."
+      },
+      {
+        "name": "list-lift",
+        "value": "0 1px 2px rgba(0,0,0,.05), 0 12px 30px -18px rgba(60,40,20,.3)",
+        "purpose": "Tasks list inside a home card."
+      },
+      {
+        "name": "button-hover",
+        "value": "0 10px 22px -12px rgba(29,27,24,.55)",
+        "purpose": "Ink button hover."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(.16, 1, .3, 1)",
+        "purpose": "All transitions and the hero settle."
+      },
+      {
+        "name": "hero-settle",
+        "value": "0.9s–1.2s, staggered 60–250ms",
+        "purpose": "One load-in moment on the signed-out home; off for reduced motion."
+      },
+      {
+        "name": "hover",
+        "value": "0.2s",
+        "purpose": "Colour changes on hover."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "hero-scale-1",
+        "value": "1399px"
+      },
+      {
+        "name": "hero-scale-2",
+        "value": "1199px"
+      },
+      {
+        "name": "stack",
+        "value": "1099px"
+      },
+      {
+        "name": "phone",
+        "value": "760px"
+      },
+      {
+        "name": "small-phone",
+        "value": "520px"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Ink Button",
+      "kind": "button",
+      "refersTo": "button-ink",
+      "description": "Primary action: Sign in, Sync now, Back to Home.",
+      "html": "<a class=\"ds-btn-ink\" href=\"#\"><span class=\"ds-g\"><svg viewBox=\"0 0 48 48\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path fill=\"#EA4335\" d=\"M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z\"/><path fill=\"#4285F4\" d=\"M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z\"/><path fill=\"#FBBC05\" d=\"M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z\"/><path fill=\"#34A853\" d=\"M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z\"/></svg></span>Sign in with Google</a>",
+      "css": ".ds-btn-ink{display:inline-flex;align-items:center;gap:10px;padding:13px 22px 13px 14px;border-radius:999px;background:#1d1b18;color:#f7f4ef;font-family:Archivo,ui-sans-serif,system-ui,sans-serif;font-weight:600;font-size:15px;line-height:1.2;text-decoration:none;transition:transform .25s cubic-bezier(.16,1,.3,1),box-shadow .25s cubic-bezier(.16,1,.3,1)}.ds-btn-ink:hover{transform:translateY(-1px);box-shadow:0 10px 22px -12px rgba(29,27,24,.55)}.ds-btn-ink:active{transform:scale(.98)}.ds-btn-ink:focus-visible{outline:2px solid #1d1b18;outline-offset:3px}.ds-g{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff}"
+    },
+    {
+      "name": "Amber Button",
+      "kind": "button",
+      "refersTo": "button-amber",
+      "description": "The closing panel call to action only.",
+      "html": "<div class=\"ds-closer\"><span>Set it up in a minute.</span><a class=\"ds-btn-amber\" href=\"#\"><span class=\"ds-g\"><svg viewBox=\"0 0 48 48\" width=\"18\" height=\"18\" aria-hidden=\"true\"><path fill=\"#EA4335\" d=\"M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z\"/><path fill=\"#4285F4\" d=\"M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z\"/><path fill=\"#FBBC05\" d=\"M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z\"/><path fill=\"#34A853\" d=\"M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z\"/></svg></span>Sign in with Google</a></div>",
+      "css": ".ds-closer{display:flex;align-items:center;justify-content:space-between;gap:24px;padding:40px;border-radius:30px;background:#1d1b18;color:#f7f4ef;font-family:Archivo,ui-sans-serif,system-ui,sans-serif;font-size:30px;letter-spacing:-.03em}.ds-btn-amber{display:inline-flex;align-items:center;gap:10px;padding:13px 22px 13px 14px;border-radius:999px;background:#f59e0b;color:#1d1b18;font-weight:600;font-size:15px;letter-spacing:0;text-decoration:none;transition:background-color .2s}.ds-btn-amber:hover{background:#f8ac2c}.ds-btn-amber:focus-visible{outline:2px solid #f7f4ef;outline-offset:3px}.ds-g{display:grid;place-items:center;width:24px;height:24px;border-radius:50%;background:#fff}"
+    },
+    {
+      "name": "Quiet Button",
+      "kind": "button",
+      "refersTo": "button-quiet",
+      "description": "Secondary action beside an ink button.",
+      "html": "<a class=\"ds-btn-quiet\" href=\"#\">Open Google Tasks</a>",
+      "css": ".ds-btn-quiet{display:inline-flex;padding:11px 18px;border-radius:999px;box-shadow:inset 0 0 0 1px #d9cfc1;color:#1d1b18;font-family:Archivo,ui-sans-serif,system-ui,sans-serif;font-weight:500;font-size:14px;text-decoration:none;transition:background-color .2s}.ds-btn-quiet:hover{background:rgba(29,27,24,.05)}.ds-btn-quiet:focus-visible{outline:2px solid #1d1b18;outline-offset:3px}"
+    },
+    {
+      "name": "Nav Pill",
+      "kind": "nav",
+      "refersTo": "nav",
+      "description": "Top-right navigation on the sand frame.",
+      "html": "<div class=\"ds-navwrap\"><span class=\"ds-brand\">Canvas to Tasks</span><nav class=\"ds-pill\"><a class=\"on\" href=\"#\">Home</a><a href=\"#\">How it works</a><a href=\"#\">Privacy</a><a href=\"#\">GitHub</a></nav></div>",
+      "css": ".ds-navwrap{display:flex;align-items:center;justify-content:space-between;padding:20px 24px;background:linear-gradient(160deg,#f3e6d3,#ecd7bd 55%,#e6cba9);border-radius:30px;font-family:Archivo,ui-sans-serif,system-ui,sans-serif;}.ds-brand{font-size:15px;font-weight:500;color:#3a352f}.ds-pill{display:flex;gap:4px;padding:5px;border-radius:14px;background:rgba(255,255,255,.6);font-size:14px}.ds-pill a{padding:7px 14px;border-radius:10px;color:#5a5249;text-decoration:none;transition:background-color .2s,color .2s}.ds-pill a:hover{color:#1d1b18;background:rgba(255,255,255,.55)}.ds-pill a.on{background:#fff;color:#1d1b18}.ds-pill a:focus-visible{outline:2px solid #1d1b18;outline-offset:2px}"
+    },
+    {
+      "name": "Sheet",
+      "kind": "card",
+      "refersTo": "sheet",
+      "description": "The single white card on every inner page.",
+      "html": "<div class=\"ds-sand\"><section class=\"ds-sheet\"><div class=\"ds-top\"><span class=\"ds-who\"><span class=\"ds-av\">A</span>alex@school.edu</span><span class=\"ds-tag on\">&#10003; Syncing daily</span></div><h2 class=\"ds-title\">You&rsquo;re all set.</h2><label class=\"ds-label\">Canvas calendar link</label><div class=\"ds-group\"><input class=\"ds-input\" value=\"https://canvas.school.edu/feeds/calendars/user_x.ics\"><button class=\"ds-sync\">Sync now</button></div><div class=\"ds-foot\"><button class=\"ds-text\">Delete calendar link</button><button class=\"ds-text ds-danger\">Disconnect &amp; delete my data</button></div></section></div>",
+      "css": ".ds-sand{padding:40px;border-radius:30px;background:linear-gradient(160deg,#f3e6d3,#ecd7bd 55%,#e6cba9);font-family:Archivo,ui-sans-serif,system-ui,sans-serif;}.ds-sheet{max-width:540px;margin:0 auto;padding:40px 40px 30px;border-radius:28px;background:#fff;box-shadow:0 1px 2px rgba(60,40,20,.06),0 30px 60px -34px rgba(60,40,20,.4)}.ds-top{display:flex;align-items:center;justify-content:space-between}.ds-who{display:flex;align-items:center;gap:10px;font-size:14px;color:#685f55}.ds-av{display:grid;place-items:center;width:28px;height:28px;border-radius:50%;background:#d9c3a5;color:#fff;font-size:13px;font-weight:600}.ds-tag{padding:5px 11px;border-radius:999px;background:#f1ebe2;color:#685f55;font-size:13px;font-weight:500}.ds-tag.on{background:#e7f0e2;color:#2f6b37}.ds-title{margin:22px 0 0;font-size:58px;font-weight:500;font-stretch:66%;line-height:.96;letter-spacing:-.02em;color:#1d1b18}.ds-label{display:block;margin:30px 0 8px;font-size:13.5px;font-weight:500;color:#5a5249}.ds-group{display:flex;gap:8px}.ds-input{flex:1;min-width:0;height:50px;padding:0 14px;border:1px solid #d9cfc1;border-radius:14px;background:#fbf9f6;color:#1d1b18;font:400 15px Archivo,sans-serif;text-overflow:ellipsis}.ds-input:focus{outline:none;border-color:#1d1b18;box-shadow:0 0 0 4px rgba(29,27,24,.12)}.ds-sync{padding:0 22px;border:0;border-radius:999px;background:#1d1b18;color:#f7f4ef;font:600 15px Archivo,sans-serif;cursor:pointer}.ds-sync:hover{box-shadow:0 10px 22px -12px rgba(29,27,24,.55)}.ds-foot{display:flex;justify-content:space-between;margin-top:30px;padding-top:20px;border-top:1px solid #ece5da}.ds-text{border:0;background:none;padding:0;color:#685f55;font:400 13.5px Archivo,sans-serif;cursor:pointer}.ds-text:hover{color:#1d1b18}.ds-danger{color:#a8231a}.ds-text:focus-visible,.ds-sync:focus-visible{outline:2px solid #1d1b18;outline-offset:3px}"
+    },
+    {
+      "name": "Home Card",
+      "kind": "card",
+      "refersTo": "card",
+      "description": "One of the three \"Set it once\" cards; demonstration sits at the bottom.",
+      "html": "<article class=\"ds-card\"><h3>Dates that keep up</h3><p>When Canvas moves a due date, your task moves with it.</p><p class=\"ds-moved\"><s>Fri 18</s> &rarr; <b>Mon 21</b></p></article>",
+      "css": ".ds-card{display:flex;flex-direction:column;min-height:300px;max-width:360px;padding:30px;border-radius:24px;background:#fff;font-family:Archivo,ui-sans-serif,system-ui,sans-serif;}.ds-card h3{margin:0;font-size:19px;font-weight:500;letter-spacing:-.02em;color:#1d1b18}.ds-card p{margin:8px 0 24px;font-size:15px;line-height:1.5;color:#685f55}.ds-card .ds-moved{margin:auto 0 10px;color:#c2410c;font-size:40px;letter-spacing:-.03em;white-space:nowrap}.ds-moved s{color:#b9ab98}.ds-moved b{font-weight:500}"
+    },
+    {
+      "name": "Notice",
+      "kind": "custom",
+      "refersTo": "flash",
+      "description": "Tinted notice inside a sheet.",
+      "html": "<p class=\"ds-flash\">Your calendar link has been successfully deleted</p><p class=\"ds-flash ds-err\">Something went wrong while processing your calendar. Please try again later.</p>",
+      "css": ".ds-flash{margin:0 0 8px;padding:12px 16px;border-radius:12px;background:#edf1e4;color:#3b4f2c;font-family:Archivo,ui-sans-serif,system-ui,sans-serif;font-size:14px;line-height:1.45}.ds-err{background:#fbe8e5;color:#a8231a}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Sand Desk",
+    "overview": "Every page opens on one large, softly rounded sand-coloured frame set into a warm off-white page, like a sheet of paper on a desk in late-afternoon light. On the home page the student's own kind of week sits on that sand: a Google Calendar week, slightly tilted, with a real phone showing Google Tasks running off the frame's bottom edge. Everywhere else the sand holds a single white card with the one thing to do on that page. The product is the picture; there is no decoration besides it.\n\nType is one family, Archivo, used two ways: tall and narrow (width 66%) for the headlines, at its normal width and regular weight for everything else. The narrow headline is the one strong choice on each page, and the rest stays quiet. Colour is mostly sand, ink and white. Google's own blue appears only inside the recreated Google screens, burnt orange marks a date that moved, and amber is kept for the single call to action in the dark closing panel.\n\nThe site was redesigned away from a cobalt SaaS look and from themed concepts. Every page is light; there is no dark mode. It refuses centred hero headlines, icon-card grids, eyebrow labels, handwriting fonts, themed costumes, blurred or raw-dropped screenshots, and fake device bezels on mismatched grounds. Logos stay out of the way: the brand is the plain name in small type.",
+    "keyCharacteristics": [
+      "One sand frame per page (12px inset, 30px corners), on a warm off-white page.",
+      "Archivo only: narrow for headlines, normal width for everything else.",
+      "The product itself is the imagery: a recreated Google Calendar week and the owner's real, redacted Google Tasks screenshots in a slim phone frame.",
+      "Inner pages are a single centred white card: one heading, one task, quiet text links for everything else.",
+      "Concise pages with a real close: the home page ends on a dark ink panel with an amber button."
+    ],
+    "rules": [
+      {
+        "name": "The One Job Rule",
+        "body": "Each accent has one use: burnt orange for a moved date, amber for the closing call to action, moss for \"it's working\". If a new element wants an accent, it doesn't get one.",
+        "section": "colors"
+      },
+      {
+        "name": "The Google Blue Rule",
+        "body": "Google blue (#0b57d0) lives only inside the recreated Google Calendar and Google Tasks screens, which keep Google's real colours so they read as the real apps. It is never a site colour.",
+        "section": "colors"
+      },
+      {
+        "name": "The One Loud Line Rule",
+        "body": "Only headings use the narrow width. Everything else is Archivo at normal width and regular weight; nothing else on the page competes with the headline.",
+        "section": "typography"
+      },
+      {
+        "name": "The Number Rule",
+        "body": "Counts on the sync result (new events, tasks updated) use the narrow display width at 48px with tabular figures.",
+        "section": "typography"
+      },
+      {
+        "name": "The Warm Shadow Rule",
+        "body": "Shadows are tinted warm brown, have a real vertical offset and a soft negative spread, and are never zero-offset glows. Home cards on the off-white page take no shadow at all.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** put every page inside the single sand frame (12px inset, 30px corners) on the #f7f4ef page.",
+      "**Do** set headings in Archivo at 66% width and everything else in Archivo at normal width.",
+      "**Do** show the product itself, the recreated Google Calendar week and the real Tasks screenshot, as the home imagery.",
+      "**Do** give inner pages one white sheet with one job, and push secondary actions into quiet text buttons.",
+      "**Do** keep status as the small sync tag beside the email, and hide notices the card already states.",
+      "**Do** end content inside a card cleanly; only a phone may run off an edge on purpose.",
+      "**Do** keep all styling in `static/css/styles.css` and fonts and images self-hosted."
+    ],
+    "donts": [
+      "**Don't** add a dark mode, a theme toggle, or a second typeface.",
+      "**Don't** use Google blue, or any new accent, outside the recreated Google screens.",
+      "**Don't** draw a logo mark that pulls attention; the brand is the plain name.",
+      "**Don't** use centred hero headlines, icon-card grids, eyebrow labels above headings, or section numbers.",
+      "**Don't** use handwriting fonts, themed costumes, blurred screenshots, or device bezels on mismatched grounds.",
+      "**Don't** return to an empty banner with a billboard heading above a generic form on inner pages.",
+      "**Don't** add copy like \"Dates only, no times\" or setup instructions to the everyday signed-in card."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "de790da0abbadd2fb3548057272c4088ce5bd760b5b35e7c814943f1f2198cc9"
+  }
+}

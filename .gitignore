@@ -50,3 +50,13 @@ instance/
 
 # Scripts
 *.sh
+# Design tool scratch (mockups, captures, local settings)
+.impeccable/mocks/
+.impeccable/review/
+.impeccable/questions/
+.impeccable/build/
+.impeccable/hook.cache.json
+.impeccable/config.local.json
+
+# Local Claude Code tools and settings
+.claude/

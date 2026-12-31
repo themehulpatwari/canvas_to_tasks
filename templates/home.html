@@ -1,183 +1,140 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Canvas to Google Tasks Converter</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
-    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
-</head>
-<body>
+{% extends '_base.html' %}
+{% from '_macros.html' import signin, device, flashes, task_chip, cal_icon, canvas_hint %}
+{% block title %}Canvas to Tasks: your Canvas assignments on Google Calendar{% endblock %}
+{% block meta %}<meta name="description" content="Paste your Canvas calendar link once. Every assignment shows up in Google Calendar and Google Tasks, and stays up to date on its own. Free and open source.">{% endblock %}
+{% block body_class %}{% if session %}page-app{% else %}page-home{% endif %}{% endblock %}
+{% block body %}
 {% set nav_user = session %}
-{% include '_nav.html' %}
-
-    <main class="container">
-        {% with messages = get_flashed_messages(with_categories=true) %}
-            {% if messages %}
-                <div class="flash-messages">
-                    {% for category, message in messages %}
-                        <div class="flash-message {{ category }}">
-                            <span>{{ message }}</span>
+{% if not session %}
+<div class="frame frame-hero">
+    {% include '_nav.html' %}
+    <div class="hero">
+        <div class="hero-copy">
+            {% with messages = get_flashed_messages(with_categories=true) %}{{ flashes(messages, 'flashes-hero') }}{% endwith %}
+            <h1 class="display">Your assignments, on your actual calendar.</h1>
+            <p class="hero-lede">Paste your Canvas calendar link once. Every assignment shows up in Google Calendar and Google Tasks, and stays up to date on its own.</p>
+            <div class="hero-actions">
+                {{ signin() }}
+                <p class="hero-proof">Used by 400+ students<br>Free and open source</p>
+            </div>
+        </div>
+        <div class="hero-visual" role="img" aria-label="Example: a week in Google Calendar with Canvas assignments on their due dates, and the same assignments in Google Tasks on a phone">
+            <div class="gcal" aria-hidden="true">
+                <div class="gcal-top"><span class="gcal-month">December 2026</span><span class="gcal-pill">Week</span></div>
+                <div class="gcal-grid">
+                    {% set week = [
+                        ('SUN', 13, [], []),
+                        ('MON', 14, [('Reading Response 6', true)], [('Lecture', 'ev-green ev-r2')]),
+                        ('TUE', 15, [('Quiz 9', true)], [('Seminar', 'ev-violet ev-r1'), ('Lab', 'ev-amber ev-r4')]),
+                        ('WED', 16, [('Problem Set 3', false)], [('Lecture', 'ev-green ev-r2')]),
+                        ('THU', 17, [('Problem Set 4', false)], [('Office hours', 'ev-violet ev-r3')]),
+                        ('FRI', 18, [('Lab Report 2', false), ('Essay Draft', false)], [('Lecture', 'ev-green ev-r2')]),
+                        ('SAT', 19, [], []),
+                    ] %}
+                    {% for dow, day, chips, events in week %}
+                    <div class="gcal-col">
+                        <div class="gcal-day{% if day == 15 %} is-today{% endif %}"><span>{{ dow }}</span><b>{{ day }}</b></div>
+                        <div class="gcal-chips">
+                            {% for name, done in chips %}<div class="gcal-chip{% if done %} is-done{% endif %}">{{ task_chip(done) }}<span>{{ name }}</span></div>{% endfor %}
                         </div>
+                        <div class="gcal-hours">
+                            {% for name, cls in events %}<div class="gcal-event {{ cls }}">{{ name }}</div>{% endfor %}
+                        </div>
+                    </div>
                     {% endfor %}
                 </div>
-            {% endif %}
-        {% endwith %}
-
-        {% if not session %}
-            <section class="hero">
-                <div class="hero-text">
-                    <h1>Convert your Canvas assignments into Google Tasks.</h1>
-                    <p class="hero-lead">Sign in with Google to get started.</p>
-                    <a href="/login" class="google-btn">
-                        <svg class="google-logo" viewBox="0 0 48 48" width="18" height="18" aria-hidden="true">
-                            <path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/>
-                            <path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/>
-                            <path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/>
-                            <path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/>
-                        </svg>
-                        Sign in with Google
-                    </a>
-                </div>
-
-                <!-- Illustration of the resulting Google Tasks list -->
-                <div class="task-preview" aria-hidden="true">
-                    <div class="tp-header">
-                        <span class="tp-title">dot_tasklist</span>
-                        <span class="tp-count">3 tasks</span>
-                    </div>
-                    <ul class="tp-list">
-                        <li>
-                            <span class="tp-check"></span>
-                            <div>
-                                <p class="tp-name">Problem Set 4 [MATH 221]</p>
-                                <span class="tp-date">Thu, Sep 24</span>
-                            </div>
-                        </li>
-                        <li>
-                            <span class="tp-check"></span>
-                            <div>
-                                <p class="tp-name">Lab Report 2 [CHEM 110]</p>
-                                <span class="tp-date">Mon, Sep 28</span>
-                            </div>
-                        </li>
-                        <li>
-                            <span class="tp-check"></span>
-                            <div>
-                                <p class="tp-name">Essay Draft [ENGL 101]</p>
-                                <span class="tp-date">Fri, Oct 2</span>
-                            </div>
-                        </li>
-                        <li class="done">
-                            <span class="tp-check"></span>
-                            <div>
-                                <p class="tp-name">Reading Response 3 [ENGL 101]</p>
-                            </div>
-                        </li>
-                    </ul>
-                </div>
-            </section>
-
-            <section class="section">
-                <h2>What it does</h2>
-                <p class="section-lead">Paste your Canvas calendar link once and your assignments show up in Google Tasks with their due dates. It checks Canvas once a day and adds new assignments or updates changed due dates.</p>
-
-                <div class="benefits-grid">
-                    <div class="benefit-item">
-                        <h3>Syncs daily</h3>
-                        <p>After you save your link, it checks Canvas once a day on its own.</p>
-                    </div>
-                    <div class="benefit-item">
-                        <h3>Keeps up with changes</h3>
-                        <p>If a due date moves, the task moves with it. No duplicates.</p>
-                    </div>
-                    <div class="benefit-item">
-                        <h3>Shows up where you already look</h3>
-                        <p>Your assignments appear in Google Tasks and Google Calendar, on your phone and on the web.</p>
-                    </div>
-                    <div class="benefit-item">
-                        <h3>Your data</h3>
-                        <p>You can disconnect and delete everything at any time.</p>
-                    </div>
-                </div>
-            </section>
-
-            <section class="section">
-                <h2>Setup</h2>
-                <ol class="steps">
-                    <li>Sign in with Google.</li>
-                    <li>In Canvas, go to Calendar → Calendar Feed and copy the link.</li>
-                    <li>Paste it here and click Sync.</li>
-                    <li>Your assignments appear in a new list called "dot_tasklist" in Google Tasks. <span class="muted">Tasks show the due date but not the time, since Google Tasks doesn't let apps set one.</span></li>
-                </ol>
-            </section>
-        {% endif %}
-
-        {% if session %}
-            <section class="app-layout">
-                <h1 class="page-title">Welcome, {{ session.userinfo.name if session.userinfo else session.email }}</h1>
-
-                <form method="POST" action="{{ url_for('sync_calendar') }}">
-                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                    <div class="form-group">
-                        <div class="label-row">
-                            <label for="ics_url">Canvas calendar feed link</label>
-                            {% if saved_link %}
-                            <span class="saved-tag">
-                                <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                                Saved
-                            </span>
-                            {% endif %}
-                        </div>
-                        <input type="url" name="ics_url" id="ics_url"
-                               placeholder="https://canvas.institution.edu/calendar.ics"
-                               value="{{ saved_link if saved_link else '' }}" required>
-                        <p class="hint">In Canvas: Calendar → Calendar Feed → copy the link. Other .ics links work too.</p>
-                    </div>
-                    <div class="form-actions">
-                        <button type="submit" class="primary-btn">Sync now</button>
-                    </div>
-                </form>
-            </section>
-
-            <section class="section help-section">
-                <h2>Something not working?</h2>
-                <ol>
-                    <li>Log out and back in.</li>
-                    <li>If that doesn't fix it, clear your cookies and sign in again.</li>
-                </ol>
-
-                <div class="account-actions">
-                    {% if saved_link %}
-                    <form method="POST" action="{{ url_for('delete_link') }}">
-                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                        <button type="submit" class="text-btn">Delete Calendar Link</button>
-                    </form>
-                    {% endif %}
-                    <form id="disconnect-form" method="POST" action="{{ url_for('disconnect') }}">
-                        <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                        <button type="submit" class="text-btn">Disconnect &amp; delete my data</button>
-                    </form>
-                </div>
-            </section>
-        {% endif %}
-
-        <section class="oss">
-            <div>
-                <h2>Open Source</h2>
-                <p>Canvas to Tasks is free and open source. The code is on GitHub if you want to see how it
-                   works or contribute.</p>
             </div>
-            <div class="oss-actions">
-                <a class="secondary-btn" href="https://github.com/themehulpatwari/canvas_to_tasks" target="_blank" rel="noopener noreferrer">Star on GitHub</a>
-                <a class="secondary-btn" href="https://github.com/themehulpatwari/canvas_to_tasks/blob/main/README.md" target="_blank" rel="noopener noreferrer">Contribute</a>
-                <a class="secondary-btn" href="mailto:themehulpatwari@gmail.com?subject=Canvas%20to%20Tasks%20Feedback">Send Feedback</a>
+            {{ device(url_for('static', filename='img/tasks-open.webp'), '', 'device-hero', true) }}
+        </div>
+    </div>
+</div>
+
+<main>
+    <section class="section" id="how-it-works" aria-labelledby="how-title">
+        <h2 class="section-title" id="how-title">Set it once, then forget about it.</h2>
+        <div class="cards">
+            <article class="card">
+                <h3>In Google Tasks</h3>
+                <p>A list called dot_tasklist, on your phone and the web.</p>
+                <div class="gtasks" aria-hidden="true">
+                    <div class="gtasks-title">dot_tasklist</div>
+                    <div class="gtasks-row"><span class="gtasks-circle"></span><div><div class="gtasks-name">Problem Set 4 [MATH 233]</div><span class="gtasks-date">{{ cal_icon() }}Thu, Dec 17</span></div></div>
+                    <div class="gtasks-row"><span class="gtasks-circle"></span><div><div class="gtasks-name">Lab Report 2 [CHEM 112]</div><span class="gtasks-date">{{ cal_icon() }}Fri, Dec 18</span></div></div>
+                    <div class="gtasks-done">Completed (2)<svg width="14" height="14" viewBox="0 0 16 16"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></div>
+                </div>
+            </article>
+            <article class="card">
+                <h3>Dates that keep up</h3>
+                <p>When Canvas moves a due date, your task moves with it.</p>
+                <p class="moved"><s>Fri 18</s><svg width="40" height="24" viewBox="0 0 40 24" aria-hidden="true"><path d="M2 12h34M28 4l8 8-8 8" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span class="sr-only"> moves to </span><b>Mon 21</b></p>
+            </article>
+            <article class="card">
+                <h3>Satisfying to check off</h3>
+                <p>Tick it off and it&rsquo;s crossed off on your calendar too.</p>
+                {{ device(url_for('static', filename='img/tasks-open.webp'), 'The dot_tasklist list in the Google Tasks app', 'device-card') }}
+            </article>
+        </div>
+    </section>
+
+    <figure class="note">
+        <blockquote><p>&ldquo;Adding every assignment to my calendar by hand was really annoying, so I built this to do it automatically. Now all my assignments are on my actual calendar, and checking them off when I&rsquo;m done is very satisfying.&rdquo;</p></blockquote>
+        <figcaption>Mehul, student and developer</figcaption>
+    </figure>
+
+    <section class="closer" aria-labelledby="closer-title">
+        <h2 id="closer-title">Set it up in a minute.</h2>
+        {{ signin('btn btn-amber') }}
+    </section>
+</main>
+{% else %}
+{% set user = session.userinfo if session.userinfo else {} %}
+<div class="frame frame-fill">
+    {% include '_nav.html' %}
+    <main class="center">
+        <section class="sheet" aria-labelledby="sheet-title">
+            <div class="sheet-top">
+                <p class="who">
+                    {% if user.picture %}<img class="who-avatar" src="{{ user.picture }}" alt="" width="28" height="28" referrerpolicy="no-referrer">{% else %}<span class="who-avatar" aria-hidden="true">{{ (user.name or user.email or session.email or '?')[:1] | upper }}</span>{% endif %}
+                    <span class="who-email">{{ user.email or session.email }}</span>
+                </p>
+                {% if saved_link %}
+                <span class="sync-tag is-on"><svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>Syncing daily</span>
+                {% else %}
+                <span class="sync-tag">Not syncing yet</span>
+                {% endif %}
+            </div>
+            <h1 class="display sheet-title" id="sheet-title">{% if saved_link %}You&rsquo;re all set.{% else %}Add your Canvas link.{% endif %}</h1>
+            {% with messages = get_flashed_messages(with_categories=true) %}{{ flashes(messages, 'flashes-sheet') }}{% endwith %}
+            <form method="POST" action="{{ url_for('sync_calendar') }}" class="link-form">
+                <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                <label for="ics_url">Canvas calendar link</label>
+                <div class="link-group">
+                    <input type="url" name="ics_url" id="ics_url"{% if not saved_link %} aria-describedby="ics-hint"{% endif %}
+                           placeholder="https://canvas.institution.edu/calendar.ics"
+                           value="{{ saved_link if saved_link else '' }}" required>
+                    <button type="submit" class="btn btn-ink">Sync now</button>
+                </div>
+                {% if not saved_link %}{{ canvas_hint() }}{% endif %}
+            </form>
+            <div class="sheet-foot">
+                {% if saved_link %}
+                <form method="POST" action="{{ url_for('delete_link') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="text-btn">Delete calendar link</button>
+                </form>
+                {% endif %}
+                <form id="disconnect-form" method="POST" action="{{ url_for('disconnect') }}">
+                    <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
+                    <button type="submit" class="text-btn is-danger">Disconnect &amp; delete my data</button>
+                </form>
             </div>
         </section>
     </main>
-
-{% include '_footer.html' %}
-
+</div>
+{% endif %}
+{% endblock %}
+{% block scripts %}
+{% if session %}
     <script nonce="{{ csp_nonce() }}">
         document.addEventListener('DOMContentLoaded', function() {
             // Confirm before the destructive disconnect/delete action.
@@ -191,5 +148,5 @@
             }
         });
     </script>
-</body>
-</html>
+{% endif %}
+{% endblock %}

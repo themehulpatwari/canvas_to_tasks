@@ -1,0 +1,18 @@
+{% extends '_base.html' %}
+{% block title %}Page not found · Canvas to Tasks{% endblock %}
+{% block body_class %}page-app{% endblock %}
+{% block body %}
+{% set nav_user = session.get('user') %}
+<div class="frame frame-fill">
+    {% include '_nav.html' %}
+    <main class="center">
+        <section class="sheet" aria-labelledby="sheet-title">
+            <h1 class="display sheet-title" id="sheet-title">This page isn&rsquo;t here.</h1>
+            <p class="sheet-lede">The link may be old or mistyped. Your assignments are fine.</p>
+            <div class="sheet-actions">
+                <a href="{{ url_for('home') }}" class="btn btn-ink">Back to home</a>
+            </div>
+        </section>
+    </main>
+</div>
+{% endblock %}

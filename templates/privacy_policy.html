@@ -1,22 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - Canvas to Google Tasks</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
-    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
-</head>
-<body>
-{% include '_nav.html' %}
-
-    <main class="container container-prose">
-        <div class="prose-header">
-            <h1>Privacy Policy</h1>
-            <p class="subtitle">Canvas to Google Tasks Sync</p>
-        </div>
-        
-        <div class="privacy-content">
+{% extends '_base.html' %}
+{% block title %}Privacy Policy - Canvas to Google Tasks{% endblock %}
+{% block body_class %}page-doc{% endblock %}
+{% block body %}
+{% set nav_user = session.get('user') %}
+<div class="frame frame-fill">
+    {% include '_nav.html' %}
+    <main class="center center-top">
+        <article class="sheet sheet-doc doc">
+            <h1 class="display sheet-title">Privacy Policy</h1>
+            <p class="sheet-lede">Canvas to Google Tasks Sync</p>
             <p>This Privacy Policy describes how your personal information is collected, used, and shared when you use our Canvas to Google Tasks Sync application.</p>
             
             <h2>What Information We Collect</h2>
@@ -85,11 +77,10 @@
             </ul>
             
             <p class="updated-date">Last Updated: April 8, 2025</p>
-            
-            <a href="{{ url_for('home') }}" class="back-link">← Back to Home</a>
-        </div>
+            <div class="sheet-foot">
+                <a class="text-btn" href="{{ url_for('home') }}">Back to home</a>
+            </div>
+        </article>
     </main>
-    
-    {% include '_footer.html' %}
-</body>
-</html>
+</div>
+{% endblock %}
