@@ -34,7 +34,7 @@ Success: a student sets it up once, in a minute or two, and stops thinking about
 
 ## Capabilities and Constraints
 
-- **Stack (existing):** Flask with Jinja templates (`templates/`), one stylesheet (`static/css/styles.css`), and a small theme script (`static/js/theme.js`) for light and dark mode. Live at canvastotasks.win.
+- **Stack (existing):** Flask with Jinja templates (`templates/`) and one stylesheet (`static/css/styles.css`). Light only. Live at canvastotasks.win.
 - **Surfaces:** the home page (marketing when signed out, sync form when signed in), the import page, the sync-success page, the privacy policy, and the terms of service.
 - **Security:** keep the security protections already in the templates and server intact. Design work must never remove, loosen, or work around them.
 - **Public repo:** this file and every other design doc are public. Keep them to product and design facts: no secrets, infrastructure details, security internals, or known weaknesses.
@@ -46,7 +46,7 @@ Success: a student sets it up once, in a minute or two, and stops thinking about
 ## Brand Commitments
 
 - **Name:** "Canvas to Tasks". Some page titles still say "Canvas to Google Tasks Converter / Sync".
-- **Logo:** being redesigned. The old checkbox-in-a-rounded-square mark is retired because it read as generic.
+- **Logo:** the plain name in regular type, no mark; the tab icon is a thin calendar outline.
 - **Google Calendar:** say plainly that assignments show up on Google Calendar as well as in Google Tasks. It's the outcome the founder cares about most.
 - **Privacy-first framing (firm):** data minimization and one-click "disconnect & delete" are central promises, not footnotes. Future design should keep them prominent and truthful to the privacy policy (`templates/privacy_policy.html`).
 - **Current copy style (observed, not yet a firm commitment):** recent work (commit b5e560d) rewrote the home page in plain, literal, short sentences with no hype.
@@ -57,9 +57,8 @@ Success: a student sets it up once, in a minute or two, and stops thinking about
 
 - **User count (approved for public use):** 400+ students use it. Say "400+ students" exactly; don't round it up or estimate growth.
 - **Founder note (approved, signed "Mehul, student and developer"):** "Adding every assignment to my calendar by hand was really annoying, so I built this to do it automatically. Now all my assignments are on my actual calendar, and checking them off when I'm done is very satisfying." Light copy edits are fine; keep the meaning and the first-person voice.
-- **Real screenshots (owner's own phone, cropped and redacted):** `static/img/tasks-open.webp` (open `dot_tasklist` tasks with due-date chips), `static/img/tasks-done.webp` (checked-off assignments) and `static/img/calendar.webp` (the same assignments on Google Calendar, other events blurred). Keep any future screenshots redacted the same way: no faces, school links, class times or rooms, or other people's names.
+- **Real screenshot (owner's own phone, cropped):** `static/img/tasks-open.webp` (open `dot_tasklist` tasks with due-date chips). Keep any future screenshots redacted the same way: no faces, school links, class times or rooms, or other people's names.
 - **No testimonials, reviews, press, or school partnerships** are on hand. Don't fabricate any.
-- **Google OAuth verification status:** unconfirmed. Don't claim the app is "Google verified".
 - **Contact:** feedback by email from the home page. Source is on GitHub (`themehulpatwari/canvas_to_tasks`).
 
 ## Product Principles
