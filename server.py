@@ -129,6 +129,10 @@ def ratelimit_handler(e):
     flash('Too many requests. Please wait a moment and try again.', 'error')
     return redirect(url_for('home'))
 
+@app.errorhandler(404)
+def page_not_found(e):
+    return render_template('404.html'), 404
+
 
 # --- Security response headers (CSP, clickjacking, HSTS, etc.) ---
 # A fresh per-request nonce authorizes our inline <script> blocks so the CSP
@@ -333,6 +337,26 @@ def import_ics():
         
     return render_template('import_ics.html', **template_vars)
 
+def _save_ics_link(user_email, ics_url):
+    """Store (or replace) the user's calendar feed link."""
+    if not user_email or db is None:
+        return
+    try:
+        db.user_links.update_one(
+            {"email": user_email},
+            {"$set": {
+                "email": user_email,
+                # Encrypt at rest — the feed URL embeds a bearer token.
+                "ics_url": encrypt_token(ics_url),
+                "updated_at": datetime.now()
+            }},
+            upsert=True
+        )
+        logger.info("ICS URL saved successfully")
+    except Exception as e:
+        flash(GENERIC_DB_ERROR, 'error')
+        logger.error(f"MongoDB error: {e}")
+
 @app.route('/sync_calendar', methods=['POST'])
 @limiter.limit("10 per minute")
 def sync_calendar():
@@ -351,29 +375,17 @@ def sync_calendar():
         # Get events from ICS URL
         events = get_ics_events(ics_url)
         
-        if not events:
-            flash('No events found in the provided Canvas ICS file', 'warning')
-            return render_template('import_ics.html')
-        
         # Save or update the ICS URL in the database
         user_email = session.get('user', {}).get('userinfo', {}).get('email')
-        if user_email and db is not None:  # Fixed: proper check for database object
-            try:
-                db.user_links.update_one(
-                    {"email": user_email},
-                    {"$set": {
-                        "email": user_email,
-                        # Encrypt at rest — the feed URL embeds a bearer token.
-                        "ics_url": encrypt_token(ics_url),
-                        "updated_at": datetime.now()
-                    }},
-                    upsert=True
-                )
-                logger.info("ICS URL saved successfully")
-            except Exception as e:
-                flash(GENERIC_DB_ERROR, 'error')
-                logger.error(f"MongoDB error: {e}")
-            
+        _save_ics_link(user_email, ics_url)
+
+        if not events:
+            # A valid feed with nothing in it yet (new term, no courses). The
+            # link is saved, so the daily sync picks assignments up later.
+            flash('Your link is saved. Your Canvas calendar is empty right now, '
+                  'so there is nothing to add yet. New assignments will show up on their own.', 'info')
+            return redirect(url_for('home'))
+
         # Always exclude past events by passing False
         result = sync_with_tasklist(session['user'], events, False, ics_url=ics_url)
         

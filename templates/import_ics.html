@@ -1,62 +1,43 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Import Canvas Calendar to Google Tasks</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
-    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
-</head>
-<body>
-{% include '_nav.html' %}
-
-    <main class="container">
-        {% with messages = get_flashed_messages(with_categories=true) %}
-        <section class="app-layout">
-            <h1 class="page-title">Your Canvas calendar</h1>
-            <form method="POST" action="{{ url_for('sync_calendar') }}">
+{% extends '_base.html' %}
+{% from '_macros.html' import REDUNDANT_FLASHES, canvas_hint %}
+{% block title %}Your Canvas calendar · Canvas to Tasks{% endblock %}
+{% block body_class %}page-app{% endblock %}
+{% block body %}
+{% set nav_user = session.get('user') %}
+<div class="frame frame-fill">
+    {% include '_nav.html' %}
+    <main class="center">
+        {% with all_messages = get_flashed_messages(with_categories=true) %}
+        {% set messages = [] %}{% for category, message in all_messages if message not in REDUNDANT_FLASHES %}{% set _ = messages.append((category, message)) %}{% endfor %}
+        <section class="sheet" aria-labelledby="sheet-title">
+            <h1 class="display sheet-title" id="sheet-title">Your Canvas calendar</h1>
+            <p class="sheet-lede">Paste your calendar feed link and press Sync.</p>
+            <form method="POST" action="{{ url_for('sync_calendar') }}" class="link-form">
                 <input type="hidden" name="csrf_token" value="{{ csrf_token() }}">
-                <div class="form-group">
-                    <div class="label-row">
-                        <label for="ics_url">Canvas Calendar URL (ICS format)</label>
-                        {% if saved_link %}
-                        <span class="saved-tag">
-                            <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M3.5 8.5l3 3 6-7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
-                            Saved
-                        </span>
-                        {% endif %}
-                    </div>
-                    <input type="url" name="ics_url" id="ics_url"{% if messages %} class="has-error" aria-describedby="field-messages"{% endif %}
+                <label for="ics_url">Canvas calendar link</label>
+                <div class="link-group">
+                    <input type="url" name="ics_url" id="ics_url"{% if messages %} class="has-{{ messages[0][0] }}" aria-describedby="field-messages{% if not saved_link %} ics-hint{% endif %}"{% elif not saved_link %} aria-describedby="ics-hint"{% endif %}
                            placeholder="https://canvas.institution.edu/calendar.ics"
                            value="{{ saved_link }}" required>
-                    {% if messages %}
-                    <div id="field-messages">
-                        {% for category, message in messages %}
-                        <p class="field-message {{ category }}">{{ message }}</p>
-                        {% endfor %}
-                    </div>
-                    {% endif %}
-                    <p class="hint">To get your Canvas calendar link: Canvas → Calendar → Calendar Feed → Copy Feed URL</p>
+                    <button type="submit" class="btn btn-ink">Sync</button>
                 </div>
-                <div class="form-actions">
-                    <button type="submit" class="primary-btn">Sync Canvas to Tasks</button>
+                {% if messages %}
+                <div id="field-messages" class="field-messages" role="status">
+                    {% for category, message in messages %}
+                    <p class="field-message field-{{ category }}">{{ message }}</p>
+                    {% endfor %}
                 </div>
+                {% endif %}
+                {% if not saved_link %}{{ canvas_hint() }}{% endif %}
             </form>
-            <a href="{{ url_for('home') }}" class="back-link">← Back to Home</a>
+            {% if messages %}
+            <p class="sheet-help">Having trouble? <a href="{{ url_for('logout') }}">Log out</a> and sign in again. If that doesn&rsquo;t help, clear your browser cookies and sign in again.</p>
+            {% endif %}
+            <div class="sheet-foot">
+                <a class="text-btn" href="{{ url_for('home') }}">Back to home</a>
+            </div>
         </section>
-
-        {% if messages %}
-        <section class="section help-section">
-            <p><strong>Having trouble?</strong> If you're experiencing errors, please try to:</p>
-            <ol>
-                <li><a href="{{ url_for('logout') }}">Logout</a> and login again to refresh your authentication</li>
-                <li>If problems persist, try clearing your browser cookies and then login again</li>
-            </ol>
-        </section>
-        {% endif %}
         {% endwith %}
     </main>
-
-{% include '_footer.html' %}
-</body>
-</html>
+</div>
+{% endblock %}

@@ -1,23 +1,15 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{{ 'Canvas Sync Successful' if is_sync else 'Canvas Import Successful' }}</title>
-    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
-    <script src="{{ url_for('static', filename='js/theme.js') }}"></script>
-</head>
-<body>
-{% include '_nav.html' %}
-
-    <main class="container">
-        <section class="success">
-            <div class="success-icon" aria-hidden="true">
-                <svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </div>
-            <h1>{{ 'Canvas Sync Successful!' if is_sync else 'Canvas Import Successful!' }}</h1>
-            <p class="hero-lead">{{ 'Your Canvas calendar events have been successfully synced with Google Tasks.' if is_sync else 'Your Canvas calendar events have been successfully imported to Google Tasks.' }}</p>
-
+{% extends '_base.html' %}
+{% block title %}{{ 'Canvas Sync Successful' if is_sync else 'Canvas Import Successful' }} · Canvas to Tasks{% endblock %}
+{% block body_class %}page-app{% endblock %}
+{% block body %}
+{% set nav_user = session.get('user') %}
+<div class="frame frame-fill">
+    {% include '_nav.html' %}
+    <main class="center">
+        <section class="sheet" aria-labelledby="sheet-title">
+            <span class="done-mark" aria-hidden="true"><svg viewBox="0 0 24 24" width="20" height="20"><path d="M5 12.5l4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+            <h1 class="display sheet-title" id="sheet-title">{{ 'Canvas Sync Successful!' if is_sync else 'Canvas Import Successful!' }}</h1>
+            <p class="sheet-lede">{{ 'Your Canvas calendar events have been successfully synced with Google Tasks.' if is_sync else 'Your Canvas calendar events have been successfully imported to Google Tasks.' }}</p>
             <dl class="stats">
                 <div>
                     <dt>{{ 'New events added' if is_sync else 'Events imported' }}</dt>
@@ -34,24 +26,13 @@
                     <dd class="stat-text">{{ tasklist_title }}</dd>
                 </div>
             </dl>
-
-            <p class="muted">
-                You can now view these Canvas assignments and events in your Google Tasks app or at
-                <a href="https://tasks.google.com/" target="_blank">tasks.google.com</a>.
-            </p>
-
-            <a href="{{ url_for('home') }}" class="primary-btn">Back to Home</a>
-        </section>
-
-        <section class="section help-section">
-            <p><strong>Having issues?</strong> If you encounter any errors, please try to:</p>
-            <ol>
-                <li>Logout and login again to refresh your authentication</li>
-                <li>If problems persist, try clearing your browser cookies and then login again</li>
-            </ol>
+            <p class="sheet-text">You can now view these Canvas assignments and events in your Google Tasks app or at <a href="https://tasks.google.com/" target="_blank" rel="noopener noreferrer">tasks.google.com</a>.</p>
+            <div class="sheet-actions">
+                <a href="{{ url_for('home') }}" class="btn btn-ink">Back to Home</a>
+                <a href="https://tasks.google.com/" class="btn btn-quiet" target="_blank" rel="noopener noreferrer">Open Google Tasks</a>
+            </div>
+            <p class="sheet-help">Having issues? Log out and sign in again. If problems persist, clear your browser cookies and sign in again.</p>
         </section>
     </main>
-
-{% include '_footer.html' %}
-</body>
-</html>
+</div>
+{% endblock %}
