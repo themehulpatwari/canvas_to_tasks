@@ -57,3 +57,6 @@ instance/
 .impeccable/build/
 .impeccable/hook.cache.json
 .impeccable/config.local.json
+
+# Local Claude Code tools and settings
+.claude/
